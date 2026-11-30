@@ -133,8 +133,8 @@ def make_figure1():
                      arrowprops=dict(arrowstyle="->", color=COL_PLA, lw=0.9))
     axes[2].legend(frameon=False, loc="upper left", fontsize=7.6)
 
-    fig.suptitle("Figure 1. A Priori Specified Longitudinal Falsification in Corticosteroid-Free Cohort (E-MEXP-1883)", y=1.03, fontsize=11.5, fontweight="bold")
-    fig.tight_layout()
+    fig.suptitle("Figure 1. A Priori Specified Longitudinal Falsification in Corticosteroid-Free Cohort (E-MEXP-1883)", y=0.985, fontsize=11.5, fontweight="bold")
+    fig.tight_layout(rect=[0, 0, 1, 0.93])
     save_fig(fig, "Figure1_EMEXP1883_Falsification")
 
 
@@ -331,14 +331,16 @@ def make_figure4():
     axes[2].set_xticklabels([k[1] for k in v_order], fontsize=8.0)
     axes[2].set_ylabel("RMSE (log2 TPM)")
     axes[2].set_title("C. Per-Module LOOCV vs Null Benchmark")
-    axes[2].set_ylim(0, 1.0)
+    axes[2].set_ylim(0, 1.05)
     for xi, nv, cv in zip(x2, null_vals, cv_vals):
         pct = (1.0 - cv / nv) * 100.0
-        axes[2].text(xi + w / 2, cv + 0.02, f"-{pct:.1f}%", ha="center", fontsize=7.8, color=COL_RTX, fontweight="bold")
+        y_lbl = max(cv, nv) + 0.025 if (nv - cv) < 0.07 else cv + 0.028
+        x_lbl = xi + w / 2 + (0.045 if (nv - cv) >= 0.07 else 0.01)
+        axes[2].text(x_lbl, y_lbl, f"-{pct:.1f}%", ha="center", fontsize=7.4, color=COL_RTX, fontweight="bold")
     axes[2].legend(frameon=False, loc="upper right")
 
-    fig.suptitle("Figure 4. Identifiable First-Principles Model v4.2: Strict LOOCV on Full 27-Sample TRACTISS RCT", y=1.03, fontsize=11.5, fontweight="bold")
-    fig.tight_layout()
+    fig.suptitle("Figure 4. Identifiable First-Principles Model v4.2: Strict LOOCV on Full 27-Sample TRACTISS RCT", y=0.985, fontsize=11.5, fontweight="bold")
+    fig.tight_layout(rect=[0, 0, 1, 0.93])
     save_fig(fig, "Figure4_Model_v42_LOOCV_Identifiability")
 
 
@@ -432,8 +434,8 @@ def make_figure5():
     axes[2].text(5.0, 0.25, "Endpoints (off-drug D60-120): salivary flow, ELS area, Sirius Red fibrosis",
                  ha="center", fontsize=7.1, style="italic", color=COL_DARK)
 
-    fig.suptitle("Figure 5. Preclinical Mechanistic Predictions & Falsifiable Experimental Blueprint (Model Hypothesis)", y=1.03, fontsize=11.5, fontweight="bold")
-    fig.tight_layout()
+    fig.suptitle("Figure 5. Preclinical Mechanistic Predictions & Falsifiable Experimental Blueprint (Model Hypothesis)", y=0.985, fontsize=11.5, fontweight="bold")
+    fig.tight_layout(rect=[0, 0, 1, 0.93])
     save_fig(fig, "Figure5_Preclinical_Hypothesis_Multitarget_Pulse")
 
 
