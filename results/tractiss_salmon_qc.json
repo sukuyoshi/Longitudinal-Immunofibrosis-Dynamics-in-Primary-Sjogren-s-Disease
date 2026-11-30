@@ -1,0 +1,284 @@
+{
+  "mode": "full3",
+  "threads": 3,
+  "cpu_limit": "3.5",
+  "completed_count": 27,
+  "error_count": 0,
+  "total_target": 27,
+  "samples": [
+    {
+      "sample_id": "N00319-009A",
+      "ena_run": "ERR15117464",
+      "patient_id": "N00319-009",
+      "arm": "RTX",
+      "week": 0,
+      "status": "skipped_existing",
+      "num_processed": 41488147,
+      "percent_mapped": 70.53
+    },
+    {
+      "sample_id": "N00319-009B",
+      "ena_run": "ERR15117465",
+      "patient_id": "N00319-009",
+      "arm": "RTX",
+      "week": 16,
+      "status": "skipped_existing",
+      "num_processed": 41866896,
+      "percent_mapped": 66.89
+    },
+    {
+      "sample_id": "N00319-009E",
+      "ena_run": "ERR15117466",
+      "patient_id": "N00319-009",
+      "arm": "RTX",
+      "week": 48,
+      "status": "skipped_existing",
+      "num_processed": 36190760,
+      "percent_mapped": 70.66
+    },
+    {
+      "sample_id": "N00319-004A",
+      "ena_run": "ERR15117458",
+      "patient_id": "N00319-004",
+      "arm": "Placebo",
+      "week": 0,
+      "status": "ok",
+      "sra_gb": 7.07,
+      "download_sec": 619.6,
+      "dump_sec": 1088.2,
+      "quant_sec": 3341.3,
+      "num_processed": 77671583,
+      "percent_mapped": 68.0
+    },
+    {
+      "sample_id": "N00319-004B",
+      "ena_run": "ERR15117459",
+      "patient_id": "N00319-004",
+      "arm": "Placebo",
+      "week": 16,
+      "status": "skipped_existing",
+      "num_processed": 56771365,
+      "percent_mapped": 63.95
+    },
+    {
+      "sample_id": "N00319-004E",
+      "ena_run": "ERR15117460",
+      "patient_id": "N00319-004",
+      "arm": "Placebo",
+      "week": 48,
+      "status": "skipped_existing",
+      "num_processed": 52668533,
+      "percent_mapped": 69.65
+    },
+    {
+      "sample_id": "N00319-010A",
+      "ena_run": "ERR15117467",
+      "patient_id": "N00319-010",
+      "arm": "RTX",
+      "week": 0,
+      "status": "skipped_existing",
+      "num_processed": 38299701,
+      "percent_mapped": 70.87
+    },
+    {
+      "sample_id": "N00319-010B",
+      "ena_run": "ERR15117468",
+      "patient_id": "N00319-010",
+      "arm": "RTX",
+      "week": 16,
+      "status": "skipped_existing",
+      "num_processed": 38945704,
+      "percent_mapped": 54.6
+    },
+    {
+      "sample_id": "N00319-010E",
+      "ena_run": "ERR15117469",
+      "patient_id": "N00319-010",
+      "arm": "RTX",
+      "week": 48,
+      "status": "skipped_existing",
+      "num_processed": 42584687,
+      "percent_mapped": 64.72
+    },
+    {
+      "sample_id": "N01705-008A",
+      "ena_run": "ERR15117479",
+      "patient_id": "N01705-008",
+      "arm": "RTX",
+      "week": 0,
+      "status": "skipped_existing",
+      "num_processed": 34236990,
+      "percent_mapped": 62.99
+    },
+    {
+      "sample_id": "N01705-008B",
+      "ena_run": "ERR15117480",
+      "patient_id": "N01705-008",
+      "arm": "RTX",
+      "week": 16,
+      "status": "skipped_existing",
+      "num_processed": 62284940,
+      "percent_mapped": 53.75
+    },
+    {
+      "sample_id": "N01705-008E",
+      "ena_run": "ERR15117481",
+      "patient_id": "N01705-008",
+      "arm": "RTX",
+      "week": 48,
+      "status": "skipped_existing",
+      "num_processed": 50447914,
+      "percent_mapped": 69.56
+    },
+    {
+      "sample_id": "N01705-009A",
+      "ena_run": "ERR15117482",
+      "patient_id": "N01705-009",
+      "arm": "RTX",
+      "week": 0,
+      "status": "skipped_existing",
+      "num_processed": 37432567,
+      "percent_mapped": 68.72
+    },
+    {
+      "sample_id": "N01705-009B",
+      "ena_run": "ERR15117483",
+      "patient_id": "N01705-009",
+      "arm": "RTX",
+      "week": 16,
+      "status": "skipped_existing",
+      "num_processed": 57184208,
+      "percent_mapped": 64.83
+    },
+    {
+      "sample_id": "N01705-009E",
+      "ena_run": "ERR15117484",
+      "patient_id": "N01705-009",
+      "arm": "RTX",
+      "week": 48,
+      "status": "skipped_existing",
+      "num_processed": 48782300,
+      "percent_mapped": 68.23
+    },
+    {
+      "sample_id": "N11554-004A",
+      "ena_run": "ERR15117487",
+      "patient_id": "N11554-004",
+      "arm": "RTX",
+      "week": 0,
+      "status": "skipped_existing",
+      "num_processed": 63000986,
+      "percent_mapped": 70.35
+    },
+    {
+      "sample_id": "N11554-004B",
+      "ena_run": "ERR15117488",
+      "patient_id": "N11554-004",
+      "arm": "RTX",
+      "week": 16,
+      "status": "skipped_existing",
+      "num_processed": 31180910,
+      "percent_mapped": 70.02
+    },
+    {
+      "sample_id": "N11554-004E",
+      "ena_run": "ERR15117489",
+      "patient_id": "N11554-004",
+      "arm": "RTX",
+      "week": 48,
+      "status": "skipped_existing",
+      "num_processed": 36648698,
+      "percent_mapped": 70.53
+    },
+    {
+      "sample_id": "N00007-002A",
+      "ena_run": "ERR15117443",
+      "patient_id": "N00007-002",
+      "arm": "Placebo",
+      "week": 0,
+      "status": "skipped_existing",
+      "num_processed": 45590120,
+      "percent_mapped": 71.82
+    },
+    {
+      "sample_id": "N00007-002B",
+      "ena_run": "ERR15117444",
+      "patient_id": "N00007-002",
+      "arm": "Placebo",
+      "week": 16,
+      "status": "skipped_existing",
+      "num_processed": 45767511,
+      "percent_mapped": 70.72
+    },
+    {
+      "sample_id": "N00007-002E",
+      "ena_run": "ERR15117445",
+      "patient_id": "N00007-002",
+      "arm": "Placebo",
+      "week": 48,
+      "status": "skipped_existing",
+      "num_processed": 40487820,
+      "percent_mapped": 70.45
+    },
+    {
+      "sample_id": "N00276-001A",
+      "ena_run": "ERR15117453",
+      "patient_id": "N00276-001",
+      "arm": "Placebo",
+      "week": 0,
+      "status": "skipped_existing",
+      "num_processed": 58781878,
+      "percent_mapped": 69.86
+    },
+    {
+      "sample_id": "N00276-001B",
+      "ena_run": "ERR15117454",
+      "patient_id": "N00276-001",
+      "arm": "Placebo",
+      "week": 16,
+      "status": "skipped_existing",
+      "num_processed": 77889900,
+      "percent_mapped": 68.49
+    },
+    {
+      "sample_id": "N00276-001E",
+      "ena_run": "ERR15117455",
+      "patient_id": "N00276-001",
+      "arm": "Placebo",
+      "week": 48,
+      "status": "skipped_existing",
+      "num_processed": 51641498,
+      "percent_mapped": 68.98
+    },
+    {
+      "sample_id": "N00319-015A",
+      "ena_run": "ERR15117472",
+      "patient_id": "N00319-015",
+      "arm": "Placebo",
+      "week": 0,
+      "status": "skipped_existing",
+      "num_processed": 53707135,
+      "percent_mapped": 71.56
+    },
+    {
+      "sample_id": "N00319-015B",
+      "ena_run": "ERR15117473",
+      "patient_id": "N00319-015",
+      "arm": "Placebo",
+      "week": 16,
+      "status": "skipped_existing",
+      "num_processed": 52386791,
+      "percent_mapped": 69.18
+    },
+    {
+      "sample_id": "N00319-015E",
+      "ena_run": "ERR15117474",
+      "patient_id": "N00319-015",
+      "arm": "Placebo",
+      "week": 48,
+      "status": "skipped_existing",
+      "num_processed": 32606878,
+      "percent_mapped": 69.53
+    }
+  ]
+}

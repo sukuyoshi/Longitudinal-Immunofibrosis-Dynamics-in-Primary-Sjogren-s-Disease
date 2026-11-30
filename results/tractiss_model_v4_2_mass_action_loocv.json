@@ -1,0 +1,198 @@
+{
+  "model_version": "v4_2_mass_action_tractiss",
+  "n_complete3_patients": 9,
+  "n_total_delta_observations": 108,
+  "param_names": [
+    "k_B",
+    "k_els",
+    "k_F_drift",
+    "k_F_rev",
+    "k_apop_drift",
+    "k_apop_rev"
+  ],
+  "fitted_params_full": [
+    0.013597,
+    0.001447,
+    0.001732,
+    0.008458,
+    0.001533,
+    0.006907
+  ],
+  "f_bounds_train_full": [
+    4.1226,
+    5.632
+  ],
+  "fim_condition_number": 5.57,
+  "fim_singular_values": [
+    3.368,
+    1.6809,
+    1.0747,
+    0.9707,
+    0.831,
+    0.605
+  ],
+  "in_sample_r": 0.4613,
+  "in_sample_p": 5e-07,
+  "in_sample_R2": 0.1993,
+  "in_sample_rmse": 0.6084,
+  "loocv_r": 0.3911,
+  "loocv_p": 2.847e-05,
+  "loocv_R2": 0.1377,
+  "loocv_rmse": 0.6313,
+  "null_zero_change_rmse": 0.6812,
+  "beats_null_overall": true,
+  "per_variable_loocv": {
+    "CD20_Bcell": {
+      "loocv_pearson_r": 0.6394,
+      "loocv_p": 0.00427,
+      "loocv_rmse": 0.6631,
+      "null_zero_rmse": 0.8089,
+      "beats_null_rmse": true
+    },
+    "Immunofibroblast_ELS": {
+      "loocv_pearson_r": 0.3967,
+      "loocv_p": 0.10313,
+      "loocv_rmse": 0.6213,
+      "null_zero_rmse": 0.6459,
+      "beats_null_rmse": true
+    },
+    "Plasma_longlived": {
+      "loocv_pearson_r": 0.0,
+      "loocv_p": 1.0,
+      "loocv_rmse": 0.4192,
+      "null_zero_rmse": 0.4192,
+      "beats_null_rmse": false
+    },
+    "IFN_core": {
+      "loocv_pearson_r": 0.0,
+      "loocv_p": 1.0,
+      "loocv_rmse": 0.7456,
+      "null_zero_rmse": 0.7456,
+      "beats_null_rmse": false
+    },
+    "Fibrosis_ECM": {
+      "loocv_pearson_r": 0.2809,
+      "loocv_p": 0.25887,
+      "loocv_rmse": 0.7593,
+      "null_zero_rmse": 0.8106,
+      "beats_null_rmse": true
+    },
+    "Apoptosis_Damage": {
+      "loocv_pearson_r": 0.4421,
+      "loocv_p": 0.06619,
+      "loocv_rmse": 0.5077,
+      "null_zero_rmse": 0.5696,
+      "beats_null_rmse": true
+    }
+  },
+  "patient_loocv_table": [
+    {
+      "patient_id": "N00007-002",
+      "arm": "Placebo",
+      "obs_W48_dB": 0.119,
+      "cv_W48_dB": 0.0,
+      "obs_W48_dNels": 0.762,
+      "cv_W48_dNels": 0.0,
+      "obs_W48_dF": 1.248,
+      "cv_W48_dF": 0.343,
+      "obs_W48_dApop": 0.877,
+      "cv_W48_dApop": 0.417
+    },
+    {
+      "patient_id": "N00276-001",
+      "arm": "Placebo",
+      "obs_W48_dB": 0.355,
+      "cv_W48_dB": 0.0,
+      "obs_W48_dNels": 0.196,
+      "cv_W48_dNels": 0.0,
+      "obs_W48_dF": 0.343,
+      "cv_W48_dF": 0.502,
+      "obs_W48_dApop": 0.621,
+      "cv_W48_dApop": 0.484
+    },
+    {
+      "patient_id": "N00319-004",
+      "arm": "Placebo",
+      "obs_W48_dB": 1.567,
+      "cv_W48_dB": 0.0,
+      "obs_W48_dNels": 0.159,
+      "cv_W48_dNels": 0.0,
+      "obs_W48_dF": -0.45,
+      "cv_W48_dF": 0.403,
+      "obs_W48_dApop": 0.218,
+      "cv_W48_dApop": 0.47
+    },
+    {
+      "patient_id": "N00319-009",
+      "arm": "RTX",
+      "obs_W48_dB": -0.489,
+      "cv_W48_dB": -0.885,
+      "obs_W48_dNels": -0.269,
+      "cv_W48_dNels": -0.538,
+      "obs_W48_dF": 0.031,
+      "cv_W48_dF": -0.533,
+      "obs_W48_dApop": -0.234,
+      "cv_W48_dApop": -0.296
+    },
+    {
+      "patient_id": "N00319-010",
+      "arm": "RTX",
+      "obs_W48_dB": -1.655,
+      "cv_W48_dB": -0.77,
+      "obs_W48_dNels": -0.941,
+      "cv_W48_dNels": -0.497,
+      "obs_W48_dF": -1.01,
+      "cv_W48_dF": -0.433,
+      "obs_W48_dApop": -0.992,
+      "cv_W48_dApop": -0.242
+    },
+    {
+      "patient_id": "N00319-015",
+      "arm": "Placebo",
+      "obs_W48_dB": 0.03,
+      "cv_W48_dB": 0.0,
+      "obs_W48_dNels": -0.314,
+      "cv_W48_dNels": 0.0,
+      "obs_W48_dF": -0.45,
+      "cv_W48_dF": 0.712,
+      "obs_W48_dApop": 0.022,
+      "cv_W48_dApop": 0.637
+    },
+    {
+      "patient_id": "N01705-008",
+      "arm": "RTX",
+      "obs_W48_dB": -0.224,
+      "cv_W48_dB": -1.102,
+      "obs_W48_dNels": 0.588,
+      "cv_W48_dNels": -0.607,
+      "obs_W48_dF": 0.87,
+      "cv_W48_dF": 0.261,
+      "obs_W48_dApop": 0.329,
+      "cv_W48_dApop": -0.58
+    },
+    {
+      "patient_id": "N01705-009",
+      "arm": "RTX",
+      "obs_W48_dB": -1.122,
+      "cv_W48_dB": -1.019,
+      "obs_W48_dNels": -1.154,
+      "cv_W48_dNels": -0.383,
+      "obs_W48_dF": -0.595,
+      "cv_W48_dF": -0.236,
+      "obs_W48_dApop": -0.532,
+      "cv_W48_dApop": -0.435
+    },
+    {
+      "patient_id": "N11554-004",
+      "arm": "RTX",
+      "obs_W48_dB": -1.198,
+      "cv_W48_dB": -0.83,
+      "obs_W48_dNels": -0.536,
+      "cv_W48_dNels": -0.374,
+      "obs_W48_dF": 0.48,
+      "cv_W48_dF": 0.646,
+      "obs_W48_dApop": -0.407,
+      "cv_W48_dApop": -0.32
+    }
+  ]
+}

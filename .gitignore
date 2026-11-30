@@ -1,0 +1,8 @@
+data/
+reference/
+__pycache__/
+*.pyc
+.venv/
+*.fastq
+*.fastq.gz
+*.sra
