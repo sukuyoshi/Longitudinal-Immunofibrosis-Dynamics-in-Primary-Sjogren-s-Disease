@@ -25,7 +25,7 @@ FIG_DIR = os.path.join(BASE_DIR, "figures")
 DOCS_DIR = os.path.join(BASE_DIR, "docs")
 EQ_DIR = os.path.join(BASE_DIR, "figures", "equations")
 os.makedirs(EQ_DIR, exist_ok=True)
-OUT_PDF = os.path.join(DOCS_DIR, "Preprint_bioRxiv_Submission_Yoshikai.pdf")
+OUT_PDF = os.path.join(DOCS_DIR, "Preprint_Submission_Yoshikai.pdf")
 
 
 def render_equation(tex_lines, out_path, fontsize=11.5):
@@ -61,7 +61,7 @@ def header_footer(canvas, doc):
         canvas.setFont("Helvetica", 8)
         canvas.setFillColor(colors.HexColor("#555555"))
         canvas.drawString(0.85 * inch, h - 0.55 * inch, "Yoshikai  |  Longitudinal Immunofibrosis Dynamics in Primary Sjögren's Disease")
-        canvas.drawRightString(w - 0.85 * inch, h - 0.55 * inch, "bioRxiv Preprint")
+        canvas.drawRightString(w - 0.85 * inch, h - 0.55 * inch, "Preprint")
         canvas.setStrokeColor(colors.HexColor("#CCCCCC"))
         canvas.setLineWidth(0.5)
         canvas.line(0.85 * inch, h - 0.62 * inch, w - 0.85 * inch, h - 0.62 * inch)
@@ -149,7 +149,7 @@ def main():
     ))
     story.append(Paragraph("Reiji Yoshikai", st["author"]))
     story.append(Paragraph(
-        "Independent Researcher &nbsp;|&nbsp; Correspondence: sukuyoshi.256@gmail.com &nbsp;|&nbsp; ORCID: https://orcid.org/0009-0005-9097-5454",
+        "Independent Researcher, Japan &nbsp;|&nbsp; Correspondence: sukuyoshi.256@gmail.com &nbsp;|&nbsp; ORCID: https://orcid.org/0009-0005-9097-5454",
         st["affil"],
     ))
     story.append(Paragraph(

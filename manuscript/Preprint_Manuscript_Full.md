@@ -1,10 +1,10 @@
 # Two-Course Tissue B-Cell Depletion Threshold, Persistent IFN and Plasma-Cell Niches, and Identifiable Immunofibrosis Dynamics in Primary Sjögren's Disease
 
 **Author:** Reiji Yoshikai
-**Affiliation:** Independent Researcher
+**Affiliation:** Independent Researcher, Japan
 **Correspondence:** sukuyoshi.256@gmail.com
 **ORCID:** https://orcid.org/0009-0005-9097-5454
-**Target Server:** bioRxiv (Subject Area: Immunology / Systems Biology)
+**Subject Area:** Immunology / Systems Biology
 **Article Type:** New Results (Secondary Mechanistic Analysis of Publicly Deposited Transcriptomic Cohorts & Mathematical Modeling)
 
 ---

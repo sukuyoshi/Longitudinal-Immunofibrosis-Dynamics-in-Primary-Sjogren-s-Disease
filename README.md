@@ -1,6 +1,6 @@
 # Longitudinal Immunofibrosis Dynamics in Primary Sjögren's Disease
 
-**Author:** Reiji Yoshikai (Independent Researcher)
+**Author:** Reiji Yoshikai (Independent Researcher, Japan)
 **ORCID:** https://orcid.org/0009-0005-9097-5454
 **Contact:** sukuyoshi.256@gmail.com
 **Repository:** https://github.com/sukuyoshi/Longitudinal-Immunofibrosis-Dynamics-in-Primary-Sjogren-s-Disease
@@ -20,7 +20,7 @@ This repository archives the fully reproducible code, de-identified gene-module 
 - **Identifiable First-Principles Model (v4.2):** 6 free parameters with full-rank sensitivity Jacobian (`Jacobian condition number = 5.57`, equivalent Gauss-Newton FIM `condition number = 31.0`), beating the zero-change null model in strict LOOCV both across the 4 dynamic modules alone (72 unseen observations: `r = 0.463`, observation-level nominal `p = 4.29e-5`, exact patient-block permutation `p = 0.0173` across all `9! = 362,880` permutations, `R^2 = +0.184`, RMSE `0.644` vs `0.716`) and across all 6 modules combined (108 observations: `r = 0.391`, nominal `p = 2.85e-5`, patient-block permutation `p = 0.0173`, `R^2 = +0.138`, RMSE `0.631` vs `0.681`), and robust across a 15-point fixed-parameter sensitivity grid (15/15 beating null).
 
 ## Directory Structure
-- `manuscript/`: Submission-ready bioRxiv PDF (`Preprint_bioRxiv_Submission_Yoshikai.pdf`) and full Markdown manuscript.
+- `manuscript/`: Submission-ready preprint PDF (`Preprint_Submission_Yoshikai.pdf`) and full Markdown manuscript (`Preprint_Manuscript_Full.md`).
 - `figures/`: Publication-quality Figures 1-5 (300 DPI PNG and vector PDF).
 - `results/`: A priori specified falsification results, Salmon QC, de-identified module scores, strict LOOCV summaries, and 15-point sensitivity analysis.
 - `scripts/`: End-to-end Python and Docker/Salmon reproducibility scripts (portable relative paths).
