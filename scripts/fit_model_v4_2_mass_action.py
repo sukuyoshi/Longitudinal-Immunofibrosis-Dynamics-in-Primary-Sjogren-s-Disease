@@ -118,7 +118,10 @@ def main():
 
     J_norm = opt_full.jac * theta_hat[None, :]
     svals = np.linalg.svd(J_norm, compute_uv=False)
-    cond = float(svals[0] / max(svals[-1], 1e-12))
+    jac_cond = float(svals[0] / max(svals[-1], 1e-12))
+    fim = J_norm.T @ J_norm
+    fim_eigs = np.linalg.eigvalsh(fim)[::-1]
+    fim_cond = float(fim_eigs[0] / max(fim_eigs[-1], 1e-12))
 
     obs_deltas = []
     in_deltas = []
@@ -195,8 +198,10 @@ def main():
         "param_names": ["k_B", "k_els", "k_F_drift", "k_F_rev", "k_apop_drift", "k_apop_rev"],
         "fitted_params_full": [round(float(x), 6) for x in theta_hat],
         "f_bounds_train_full": [round(fb_full[0], 4), round(fb_full[1], 4)],
-        "fim_condition_number": round(cond, 2),
-        "fim_singular_values": [round(float(x), 4) for x in svals],
+        "jacobian_condition_number": round(jac_cond, 2),
+        "jacobian_singular_values": [round(float(x), 4) for x in svals],
+        "fim_condition_number": round(fim_cond, 2),
+        "fim_eigenvalues": [round(float(x), 4) for x in fim_eigs],
         "in_sample_r": round(float(r_in), 4),
         "in_sample_p": round(float(p_in), 8),
         "in_sample_R2": round(r2_in, 4),
@@ -216,7 +221,7 @@ def main():
         json.dump(report, f, indent=2, ensure_ascii=False)
 
     print("=== MODEL v4.2 (MASS-ACTION FIBROSIS) STRICT LOOCV ===")
-    print("Fitted 6 params:", report["fitted_params_full"], f"| FIM cond={report['fim_condition_number']}")
+    print("Fitted 6 params:", report["fitted_params_full"], f"| Jac cond={report['jacobian_condition_number']}, FIM cond={report['fim_condition_number']}")
     print(f"In-sample ({len(y_obs)} obs): r={report['in_sample_r']} (p={report['in_sample_p']}), R2={report['in_sample_R2']}, RMSE={report['in_sample_rmse']}")
     print(f"LOOCV ({len(y_obs)} obs):     r={report['loocv_r']} (p={report['loocv_p']}), R2={report['loocv_R2']}, RMSE={report['loocv_rmse']} vs Null={report['null_zero_change_rmse']} (beats_null={report['beats_null_overall']})")
     print("\n=== PER-VARIABLE STRICT LOOCV ===")

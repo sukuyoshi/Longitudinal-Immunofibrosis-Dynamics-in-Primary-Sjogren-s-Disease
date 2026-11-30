@@ -41,8 +41,8 @@ COL_DARK = "#222222"
 
 
 def save_fig(fig, stem):
-    fig.savefig(os.path.join(FIG_DIR, f"{stem}.png"), dpi=300, bbox_inches="tight")
-    fig.savefig(os.path.join(FIG_DIR, f"{stem}.pdf"), bbox_inches="tight")
+    fig.savefig(os.path.join(FIG_DIR, f"{stem}.png"), dpi=300, bbox_inches="tight", pad_inches=0.28)
+    fig.savefig(os.path.join(FIG_DIR, f"{stem}.pdf"), bbox_inches="tight", pad_inches=0.28)
     plt.close(fig)
 
 
@@ -94,8 +94,8 @@ def make_figure1():
     r_means = [dyn[m[0]]["delta_any_resp_mean"] for m in dyn_mods]
     nr_means = [dyn[m[0]]["delta_non_resp_mean"] for m in dyn_mods]
 
-    axes[1].bar(x - w / 2, r_means, width=w, color=COL_RTX, alpha=0.85, label="Responders (N=8)", edgecolor=COL_DARK, linewidth=0.5)
-    axes[1].bar(x + w / 2, nr_means, width=w, color=COL_PLA, alpha=0.85, label="Non-responders (N=3)", edgecolor=COL_DARK, linewidth=0.5)
+    axes[1].bar(x - w / 2, r_means, width=w, color=COL_RTX, alpha=0.85, label="Any-Resp. (N=8)", edgecolor=COL_DARK, linewidth=0.5)
+    axes[1].bar(x + w / 2, nr_means, width=w, color=COL_PLA, alpha=0.85, label="Non-resp. (N=3)", edgecolor=COL_DARK, linewidth=0.5)
     axes[1].axhline(0.0, color=COL_DARK, linewidth=0.8)
     axes[1].set_xticks(x)
     axes[1].set_xticklabels([m[1] for m in dyn_mods], fontsize=6.8)
@@ -152,7 +152,7 @@ def make_figure2():
         ("IFN_core", "C. Type I IFN Signature", "W16 p=0.556 | W48 p=0.905 (ns)"),
         ("Immunofibroblast_ELS_niche", "D. ELS Immunofibroblast Niche", "W16->48 trend (p=0.905 ns)"),
         ("Apoptosis_Damage_pure", "E. Tissue Apoptosis / Damage", "W16 p=0.0318* | W48 p=0.111"),
-        ("Fibrosis_ECM_pure", "F. ECM Fibrosis Program", "W48 RTX -0.04 vs Pla +0.17"),
+        ("Fibrosis_ECM_pure", "F. ECM Fibrosis Program", "W48 RTX -0.045 vs Pla +0.173"),
     ]
 
     fig, axes = plt.subplots(2, 3, figsize=(14.8, 8.2), sharex=True)
@@ -261,20 +261,20 @@ def make_figure4():
 
     fig, axes = plt.subplots(1, 3, figsize=(15.4, 4.7), gridspec_kw={"width_ratios": [0.95, 1.10, 1.15]})
 
-    svals = np.array(v42["fim_singular_values"], dtype=float)
+    svals = np.array(v42["jacobian_singular_values"], dtype=float)
     svals_norm = svals / svals[0]
     p_names = [f"SV {i+1}" for i in range(len(svals_norm))]
     x = np.arange(len(svals_norm))
     axes[0].bar(x, svals_norm, color=COL_RTX, alpha=0.85, width=0.58, edgecolor=COL_DARK, linewidth=0.6)
     axes[0].set_xticks(x)
     axes[0].set_xticklabels(p_names, fontsize=8.5)
-    axes[0].set_ylabel("Normalized FIM Singular Value (s_i / s_1)")
-    axes[0].set_title("A. Structural Identifiability (FIM Spectrum)")
+    axes[0].set_ylabel("Normalized Jacobian Singular Value (s_i / s_1)")
+    axes[0].set_title("A. Structural Identifiability (Jacobian SVD)")
     axes[0].set_ylim(0, 1.18)
     for xi, val in zip(x, svals_norm):
         axes[0].text(xi, val + 0.025, f"{val:.2f}", ha="center", fontsize=8.0, fontweight="bold")
-    axes[0].text(0.32, 0.93, f"6 free params | FIM cond = {v42['fim_condition_number']:.2f}\nDyn 4-mod (72 obs): r=0.463, R2=+0.184\nAll 6-mod (108 obs): r=0.391, R2=+0.138",
-                 transform=axes[0].transAxes, fontsize=7.3, color=COL_POS, fontweight="bold",
+    axes[0].text(0.24, 0.93, f"6 params | Jac cond = {v42['jacobian_condition_number']:.2f} (FIM = {v42['fim_condition_number']:.1f})\nDyn 4-mod (72 obs): r=0.463, R2=+0.184\nExact patient-block perm p = 0.0173",
+                 transform=axes[0].transAxes, fontsize=7.1, color=COL_POS, fontweight="bold",
                  va="top", bbox=dict(boxstyle="round,pad=0.25", facecolor="#F0FAF5", edgecolor=COL_POS, linewidth=0.7))
 
     import sys
@@ -311,7 +311,7 @@ def make_figure4():
     axes[1].set_ylim(-1.85, 2.65)
     axes[1].set_xlabel("Out-of-Sample LOOCV Predicted Change")
     axes[1].set_ylabel("Observed Change (log2 TPM)")
-    axes[1].set_title("B. Strict LOOCV (72 dyn obs: r=0.463, p=4.29e-5)")
+    axes[1].set_title("B. Strict LOOCV (72 dyn obs: r=0.463, pt-perm p=0.017)")
     axes[1].legend(frameon=False, loc="upper left", fontsize=7.8)
 
     pv = v42["per_variable_loocv"]
@@ -410,7 +410,7 @@ def make_figure5():
     axes[1].set_xticks(x)
     axes[1].set_xticklabels([r[0] for r in regimens], fontsize=7.8)
     axes[1].set_ylim(-108, 22)
-    axes[1].set_ylabel("Predicted W48 Relative Change (%)")
+    axes[1].set_ylabel("Predicted W48 Relative Change (% of log2 TPM)")
     axes[1].set_title("B. Counterfactual Model Prediction (W48)")
     axes[1].legend(frameon=False, ncol=2, loc="lower left", fontsize=7.4)
 
@@ -421,7 +421,7 @@ def make_figure5():
     arms = [
         (7.8, "Arm 1: Vehicle Control (n=10-12)", "#EAECEF", "Natural ELS + IFN + fibrosis progression"),
         (5.6, "Arm 2: Anti-CD20 Alone (n=10-12)", "#D6EAF8", "B-cell drop; persistent PC/IFN -> relapse"),
-        (3.4, "Arm 3: Sync Anti-CD20 + Anti-IFNAR/JAK", "#D5F5E3", "Finite 90d pulse -> test off-drug remission"),
+        (3.4, "Arm 3: Sync Anti-CD20 + IFN/JAK (+/- PC)", "#D5F5E3", "Finite 90d pulse -> test off-drug remission"),
         (1.2, "Arm 4: Arm 3 + Anti-Fibrotic (Late Scar)", "#FCF3CF", "Test S_crit reversal in low-IFN/high-scar"),
     ]
     for y0, title_a, bg, desc in arms:

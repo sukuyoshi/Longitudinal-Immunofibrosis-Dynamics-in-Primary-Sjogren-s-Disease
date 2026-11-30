@@ -142,5 +142,48 @@
       "dyn72_rmse": 0.6465,
       "beats_null": true
     }
-  ]
+  ],
+  "identifiability_exact": {
+    "jacobian_condition_number": 5.5669,
+    "fim_condition_number": 30.9901,
+    "jacobian_singular_values": [
+      3.368,
+      1.6809,
+      1.0747,
+      0.9707,
+      0.831,
+      0.605
+    ],
+    "fim_eigenvalues": [
+      11.3431,
+      2.8254,
+      1.155,
+      0.9422,
+      0.6905,
+      0.366
+    ]
+  },
+  "patient_level_permutation_exact": {
+    "dyn72": {
+      "pearson_r": 0.4626,
+      "observation_level_nominal_p": 4.2899e-05,
+      "R2": 0.1841,
+      "rmse": 0.6442,
+      "null_rmse": 0.7164,
+      "exact_patient_block_perm_total": 362880,
+      "exact_patient_block_perm_p_r_onesided": 0.017314,
+      "exact_patient_block_perm_p_rmse_onesided": 0.017314,
+      "n_patients_beating_null": 6,
+      "patient_level_wilcoxon_mse_reduction_p": 0.125
+    },
+    "all108": {
+      "pearson_r": 0.3911,
+      "observation_level_nominal_p": 2.8471e-05,
+      "R2": 0.1377,
+      "rmse": 0.6313,
+      "null_rmse": 0.6812,
+      "exact_patient_block_perm_p_r_onesided": 0.017314,
+      "exact_patient_block_perm_p_rmse_onesided": 0.017314
+    }
+  }
 }
