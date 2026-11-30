@@ -169,6 +169,7 @@ where $\Delta B_+ = \max(B_0 - B, 0)$, $\tau_E = 140$ days, $\gamma_B^{\text{rec
 * **Code Availability:** All Python and Docker/Salmon quantification, falsification, modeling, and figure-generation scripts are fully reproducible and publicly archived under the MIT License at `https://github.com/sukuyoshi/Longitudinal-Immunofibrosis-Dynamics-in-Primary-Sjogren-s-Disease`.
 * **Competing Interests:** The author declares no competing financial or non-financial interests.
 * **Funding:** This work received no specific external grant funding.
+* **Use of Artificial Intelligence Tools:** During the preparation of this work, the author used Google Gemini to assist with computational pipeline implementation, mathematical model formulation, literature organization, and English manuscript drafting and editing. All primary data retrieval, de novo RNA-seq quantification, statistical tests, cross-validation runs, and numerical verifications were executed reproducibly and reviewed by the author, who takes full responsibility for the scientific integrity and content of this manuscript.
 
 ---
 

@@ -317,7 +317,8 @@ def main():
     story.append(Paragraph(
         "<b>Ethics Statement:</b> This study is a secondary computational analysis exclusively utilizing publicly deposited, de-identified human transcriptomic datasets (E-MEXP-1883 and E-MTAB-15225 / ERP173460) originally collected under institutional ethics approval and informed consent [2, 3, 5]. No new human participants were enrolled and no patient-identifying details are disclosed.<br/>"
         "<b>Data and Code Availability:</b> Primary datasets are publicly accessible at BioStudies/ArrayExpress (E-MEXP-1883, E-MTAB-15225) and ENA (ERP173460). All quantification, statistical falsification, ODE modeling, LOOCV, and figure-generation scripts together with de-identified gene-module tables are publicly available at https://github.com/sukuyoshi/Longitudinal-Immunofibrosis-Dynamics-in-Primary-Sjogren-s-Disease.<br/>"
-        "<b>Competing Interests and Funding:</b> The author declares no competing financial or non-financial interests and received no external grant funding for this work.",
+        "<b>Competing Interests and Funding:</b> The author declares no competing financial or non-financial interests and received no external grant funding for this work.<br/>"
+        "<b>Use of Artificial Intelligence Tools:</b> During the preparation of this work, the author used Google Gemini to assist with computational pipeline implementation, mathematical model formulation, literature organization, and English manuscript drafting and editing. All primary data retrieval, de novo RNA-seq quantification, statistical tests, cross-validation runs, and numerical verifications were executed reproducibly and reviewed by the author, who takes full responsibility for the scientific integrity and content of this manuscript.",
         st["body"],
     ))
 

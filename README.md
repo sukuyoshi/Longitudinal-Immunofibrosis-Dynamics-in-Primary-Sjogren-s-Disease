@@ -40,6 +40,9 @@ This repository archives the fully reproducible code, de-identified gene-module 
    - `python scripts/generate_preprint_figures.py`
    - `python scripts/build_biorxiv_pdf.py`
 
+## Use of Artificial Intelligence Tools
+During the preparation of this study, the author used Google Gemini to assist with computational pipeline implementation, mathematical model formulation, literature organization, and English manuscript drafting and editing. All analyses and results were reproducibly executed and reviewed by the author, who assumes full responsibility for the content.
+
 ## License
 - Code (`scripts/`): MIT License.
 - Manuscript, figures, and derived summary tables: CC-BY 4.0.
