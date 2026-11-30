@@ -83,8 +83,8 @@ def make_figure1():
     axes[0].text(0.52, 0.2, "* perm p = 0.0026", fontsize=7.8, color=COL_POS, fontweight="bold")
 
     dyn_mods = [
-        ("Apoptosis_Damage_pure", "Apoptosis\n(p=0.024*)"),
-        ("Fibrosis_ECM_pure", "ECM Fib.\n(p=0.049*)"),
+        ("Apoptosis_Damage_pure", "Apoptosis\n(paired\np=0.024*)"),
+        ("Fibrosis_ECM_pure", "ECM Fib.\n(R vs NR\np=0.049*)"),
         ("I_cyt_effector", "Effector\nI_cyt"),
         ("B_cell_core", "B-cell\ncore"),
         ("P_parenchyma", "Parenchyma\nP"),
@@ -98,7 +98,7 @@ def make_figure1():
     axes[1].bar(x + w / 2, nr_means, width=w, color=COL_PLA, alpha=0.85, label="Non-responders (N=3)", edgecolor=COL_DARK, linewidth=0.5)
     axes[1].axhline(0.0, color=COL_DARK, linewidth=0.8)
     axes[1].set_xticks(x)
-    axes[1].set_xticklabels([m[1] for m in dyn_mods], fontsize=8.0)
+    axes[1].set_xticklabels([m[1] for m in dyn_mods], fontsize=6.8)
     axes[1].set_ylabel("Paired Change V5 - V0 (Z-score)")
     axes[1].set_title("B. Longitudinal Tissue Shift (N = 11 pairs)")
     axes[1].set_ylim(-0.78, 0.52)
@@ -133,7 +133,7 @@ def make_figure1():
                      arrowprops=dict(arrowstyle="->", color=COL_PLA, lw=0.9))
     axes[2].legend(frameon=False, loc="upper left", fontsize=7.6)
 
-    fig.suptitle("Figure 1. Pre-registered Longitudinal Falsification in Corticosteroid-Free Cohort (E-MEXP-1883)", y=1.03, fontsize=11.5, fontweight="bold")
+    fig.suptitle("Figure 1. A Priori Specified Longitudinal Falsification in Corticosteroid-Free Cohort (E-MEXP-1883)", y=1.03, fontsize=11.5, fontweight="bold")
     fig.tight_layout()
     save_fig(fig, "Figure1_EMEXP1883_Falsification")
 
@@ -150,7 +150,7 @@ def make_figure2():
         ("CD20_Bcell_target", "A. Tissue CD20+ B Cells", "W16 p=0.413 | W48 p=0.0159*"),
         ("Plasma_cell_longlived", "B. Long-Lived Plasma Cells", "W16 p=0.905 | W48 p=0.730 (ns)"),
         ("IFN_core", "C. Type I IFN Signature", "W16 p=0.556 | W48 p=0.905 (ns)"),
-        ("Immunofibroblast_ELS_niche", "D. ELS Immunofibroblast Niche", "W16->48 RTX -0.62 vs Pla -0.18"),
+        ("Immunofibroblast_ELS_niche", "D. ELS Immunofibroblast Niche", "W16->48 trend (p=0.905 ns)"),
         ("Apoptosis_Damage_pure", "E. Tissue Apoptosis / Damage", "W16 p=0.0318* | W48 p=0.111"),
         ("Fibrosis_ECM_pure", "F. ECM Fibrosis Program", "W48 RTX -0.04 vs Pla +0.17"),
     ]
@@ -273,8 +273,8 @@ def make_figure4():
     axes[0].set_ylim(0, 1.18)
     for xi, val in zip(x, svals_norm):
         axes[0].text(xi, val + 0.025, f"{val:.2f}", ha="center", fontsize=8.0, fontweight="bold")
-    axes[0].text(0.38, 0.92, f"6 free params\nFIM cond = {v42['fim_condition_number']:.2f}\nLOOCV R2 = +{v42['loocv_R2']:.3f}\nRMSE: {v42['loocv_rmse']:.3f} vs Null {v42['null_zero_change_rmse']:.3f}",
-                 transform=axes[0].transAxes, fontsize=7.8, color=COL_POS, fontweight="bold",
+    axes[0].text(0.32, 0.93, f"6 free params | FIM cond = {v42['fim_condition_number']:.2f}\nDyn 4-mod (72 obs): r=0.463, R2=+0.184\nAll 6-mod (108 obs): r=0.391, R2=+0.138",
+                 transform=axes[0].transAxes, fontsize=7.3, color=COL_POS, fontweight="bold",
                  va="top", bbox=dict(boxstyle="round,pad=0.25", facecolor="#F0FAF5", edgecolor=COL_POS, linewidth=0.7))
 
     import sys
@@ -311,7 +311,7 @@ def make_figure4():
     axes[1].set_ylim(-1.85, 2.65)
     axes[1].set_xlabel("Out-of-Sample LOOCV Predicted Change")
     axes[1].set_ylabel("Observed Change (log2 TPM)")
-    axes[1].set_title(f"B. Strict LOOCV (108 obs: r={v42['loocv_r']:.3f}, p=2.85e-5)")
+    axes[1].set_title("B. Strict LOOCV (72 dyn obs: r=0.463, p=4.29e-5)")
     axes[1].legend(frameon=False, loc="upper left", fontsize=7.8)
 
     pv = v42["per_variable_loocv"]
@@ -429,8 +429,8 @@ def make_figure5():
         axes[2].add_patch(rect)
         axes[2].text(0.5, y0 + 1.15, title_a, fontsize=8.3, fontweight="bold", color=COL_DARK)
         axes[2].text(0.5, y0 + 0.42, desc, fontsize=7.6, color="#333333")
-    axes[2].text(5.0, 0.25, "Primary Endpoint: Off-drug Day 60-120 salivary flow, ELS area, Sirius Red fibrosis",
-                 ha="center", fontsize=7.5, style="italic", color=COL_DARK)
+    axes[2].text(5.0, 0.25, "Endpoints (off-drug D60-120): salivary flow, ELS area, Sirius Red fibrosis",
+                 ha="center", fontsize=7.1, style="italic", color=COL_DARK)
 
     fig.suptitle("Figure 5. Preclinical Mechanistic Predictions & Falsifiable Experimental Blueprint (Model Hypothesis)", y=1.03, fontsize=11.5, fontweight="bold")
     fig.tight_layout()
